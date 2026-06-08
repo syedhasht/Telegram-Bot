@@ -60,6 +60,10 @@ def run_pipeline() -> None:
                     if published_at and last_scraped_at and published_at <= last_scraped_at:
                         continue
 
+                    # Fallback: use scraped_at when published_at is missing
+                    if not article.get("published_at"):
+                        article["published_at"] = article.get("scraped_at")
+
                     cleaned = clean_article(article)
                     cleaned["source_id"] = source_id
                     cleaned.pop("source_name", None)

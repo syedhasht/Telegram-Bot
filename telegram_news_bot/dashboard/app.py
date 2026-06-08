@@ -36,17 +36,41 @@ st.markdown("""
 }
 [data-testid="stAppViewContainer"] {
     background: #070B14;
-    position: relative;
-    overflow: auto !important;
-}
-.stApp {
-    overflow: auto !important;
-}
-[data-testid="stAppViewContainer"] > .main {
-    overflow: auto !important;
 }
 #MainMenu, footer, header { visibility: hidden; }
 [data-testid="stHeader"] { display: none; }
+
+/* ── COMPACT LAYOUT ── */
+.main > .block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+}
+.row-widget.stColumn > div {
+    gap: 0.75rem !important;
+}
+.element-container {
+    margin-bottom: 0 !important;
+}
+.stMarkdown {
+    margin-bottom: 0 !important;
+}
+[data-testid="column"] {
+    gap: 0 !important;
+}
+div.row-widget {
+    margin-bottom: 0 !important;
+}
+.stSelectbox, .stTextInput, .stButton {
+    margin-bottom: 0 !important;
+}
+[data-testid="stVerticalBlock"] {
+    gap: 0.5rem !important;
+}
+div.st-emotion-cache-1r6slb0 {
+    gap: 0.5rem !important;
+}
 
 /* ── ANIMATED BACKGROUND ── */
 @keyframes float {
@@ -114,14 +138,24 @@ st.markdown("""
 
 /* ── SIDEBAR ── */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(7,11,20,0.98) 100%) !important;
+    background: #0D1117 !important;
     border-right: 1px solid rgba(0,212,255,0.1) !important;
-    min-width: 270px !important;
-    max-width: 270px !important;
-    backdrop-filter: blur(20px) !important;
+    border-radius: 0 !important;
 }
 [data-testid="stSidebar"] * { color: #FFFFFF !important; }
-section[data-testid="stSidebar"] > div { padding: 0 !important; }
+[data-testid="stSidebar"] .stButton > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    font-size: 11px !important;
+    padding: 10px 16px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+[data-testid="stSidebar"] hr {
+    margin: 8px 0 !important;
+}
 
 /* ── METRICS ── */
 [data-testid="metric-container"] {
@@ -181,11 +215,12 @@ section[data-testid="stSidebar"] > div { padding: 0 !important; }
 .stButton > button::after {
     content: '';
     position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 45%, transparent 50%);
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.08) 45%, transparent 50%);
     background-size: 200% 200%;
     animation: shimmer 3s infinite;
+    pointer-events: none;
 }
 .stButton > button:hover {
     opacity: 0.9 !important;
@@ -193,6 +228,33 @@ section[data-testid="stSidebar"] > div { padding: 0 !important; }
     box-shadow: 0 12px 35px rgba(0,212,255,0.5) !important;
 }
 .stButton > button:active { transform: translateY(0) !important; }
+
+/* ── POPOVER ── */
+div[data-testid="stPopoverBody"] {
+    background: #1A1F2E !important;
+    border: 1px solid rgba(0,212,255,0.15) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5) !important;
+    padding: 14px !important;
+    min-width: 200px !important;
+}
+div[data-testid="stPopoverBody"] .stButton > button {
+    padding: 8px 16px !important;
+    font-size: 11px !important;
+}
+div[data-testid="stPopoverBody"] .stButton > button:last-child {
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+    color: #8892A4 !important;
+}
+div[data-testid="stPopoverBody"] .stButton > button:last-child:hover {
+    border-color: #FF4B4B !important;
+    color: #FF4B4B !important;
+    box-shadow: none !important;
+}
+div[data-testid="stPopoverBody"] .st-emotion-cache-1r6slb0 {
+    gap: 0.4rem !important;
+}
 
 /* ── DATAFRAME ── */
 [data-testid="stDataFrame"] {
@@ -303,33 +365,33 @@ def status_badge(status):
     return f'<span style="background:{color}15;color:{color};padding:4px 12px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:0.5px;border:1px solid {color}30;backdrop-filter:blur(4px);">{icon} {status}</span>'
 
 def glow_card(icon, label, value, color, subtitle="", delay="0s"):
-    return f"""<div class="glow-card" style="background:linear-gradient(135deg,{color}10 0%,{color}04 100%);border:1px solid {color}20;border-radius:20px;padding:26px 22px;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);cursor:default;backdrop-filter:blur(10px);animation:slide-in 0.5s ease {delay} forwards;opacity:0;">
+    return f"""<div class="glow-card" style="background:linear-gradient(135deg,{color}10 0%,{color}04 100%);border:1px solid {color}20;border-radius:16px;padding:18px 18px;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);cursor:default;backdrop-filter:blur(10px);animation:slide-in 0.5s ease {delay} forwards;opacity:0;">
 <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,{color},{color}44);"></div>
-<div style="position:absolute;bottom:-30px;right:-20px;font-size:90px;opacity:0.05;line-height:1;">{icon}</div>
-<div style="font-size:26px;margin-bottom:10px;">{icon}</div>
-<div style="font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">{label}</div>
-<div style="font-size:44px;font-weight:900;color:{color};line-height:1;margin-bottom:6px;text-shadow:0 0 30px {color}33;">{value}</div>
-{f'<div style="font-size:11px;color:#6B7280;margin-top:8px;">{subtitle}</div>' if subtitle else ''}
-<div style="position:absolute;inset:0;border-radius:20px;border:1px solid {color}10;pointer-events:none;"></div>
+<div style="position:absolute;bottom:-24px;right:-16px;font-size:70px;opacity:0.05;line-height:1;">{icon}</div>
+<div style="font-size:22px;margin-bottom:8px;">{icon}</div>
+<div style="font-size:9px;color:#6B7280;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;">{label}</div>
+<div style="font-size:36px;font-weight:900;color:{color};line-height:1;margin-bottom:4px;text-shadow:0 0 30px {color}33;">{value}</div>
+{f'<div style="font-size:11px;color:#6B7280;margin-top:6px;">{subtitle}</div>' if subtitle else ''}
+<div style="position:absolute;inset:0;border-radius:16px;border:1px solid {color}10;pointer-events:none;"></div>
 </div>"""
 
 def page_hero(icon, title, subtitle, color1="#00D4FF", color2="#7B2FBE"):
-    return f"""<div class="hero-section" style="background:linear-gradient(135deg,{color1}0D 0%,{color2}0D 100%);border:1px solid {color1}15;border-radius:24px;padding:32px 36px;margin-bottom:32px;position:relative;overflow:hidden;backdrop-filter:blur(10px);">
-<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,{color1},{color2},#FF4B4B,#FFB800,{color1});background-size:300% 100%;animation:border-dance 6s linear infinite;"></div>
-<div style="position:absolute;top:-40px;right:40px;font-size:160px;opacity:0.03;">{icon}</div>
-<div style="position:absolute;inset:0;border-radius:24px;border:1px solid {color1}08;pointer-events:none;"></div>
-<div style="font-size:44px;margin-bottom:12px;filter:drop-shadow(0 0 20px {color1}44);">{icon}</div>
-<div style="font-size:30px;font-weight:900;color:#FFFFFF;margin-bottom:8px;letter-spacing:-0.5px;">{title}</div>
-<div style="font-size:14px;color:#6B7280;font-weight:400;">{subtitle}</div>
+    return f"""<div class="hero-section" style="background:linear-gradient(135deg,{color1}0D 0%,{color2}0D 100%);border:1px solid {color1}15;border-radius:20px;padding:22px 28px;margin-bottom:20px;position:relative;overflow:hidden;backdrop-filter:blur(10px);">
+<div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,{color1},{color2},#FF4B4B,#FFB800,{color1});background-size:300% 100%;animation:border-dance 6s linear infinite;"></div>
+<div style="position:absolute;top:-30px;right:30px;font-size:120px;opacity:0.03;">{icon}</div>
+<div style="position:absolute;inset:0;border-radius:20px;border:1px solid {color1}08;pointer-events:none;"></div>
+<div style="font-size:34px;margin-bottom:8px;filter:drop-shadow(0 0 20px {color1}44);">{icon}</div>
+<div style="font-size:24px;font-weight:900;color:#FFFFFF;margin-bottom:4px;letter-spacing:-0.5px;">{title}</div>
+<div style="font-size:13px;color:#6B7280;font-weight:400;">{subtitle}</div>
 </div>"""
 
 def section_title(text, subtitle=""):
-    return f"""<div style="margin:28px 0 16px 0;animation:slide-in 0.4s ease forwards;">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:{'6px' if subtitle else '0'};">
-<div style="width:3px;height:20px;background:linear-gradient(180deg,#00D4FF,#7B2FBE);border-radius:2px;flex-shrink:0;"></div>
-<div style="font-size:15px;font-weight:700;color:#FFFFFF;letter-spacing:-0.2px;">{text}</div>
+    return f"""<div style="margin:18px 0 10px 0;animation:slide-in 0.4s ease forwards;">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:{'4px' if subtitle else '0'};">
+<div style="width:3px;height:18px;background:linear-gradient(180deg,#00D4FF,#7B2FBE);border-radius:2px;flex-shrink:0;"></div>
+<div style="font-size:14px;font-weight:700;color:#FFFFFF;letter-spacing:-0.2px;">{text}</div>
 </div>
-{f'<div style="font-size:12px;color:#6B7280;padding-left:15px;">{subtitle}</div>' if subtitle else ''}
+{f'<div style="font-size:12px;color:#6B7280;padding-left:13px;">{subtitle}</div>' if subtitle else ''}
 </div>"""
 
 def article_row(a, delay="0s"):
@@ -339,11 +401,11 @@ def article_row(a, delay="0s"):
     src_name = src.get("name", "") if isinstance(src, dict) else str(a.get("source_name", ""))
     title = str(a.get("title", "No title"))[:72]
     scraped = str(a.get("scraped_at", ""))[:16]
-    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-left:3px solid {color};border-radius:12px;padding:13px 16px;margin:5px 0;transition:all 0.3s ease;animation:slide-in 0.4s ease {delay} forwards;opacity:0;backdrop-filter:blur(4px);" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-left:3px solid {color};border-radius:10px;padding:10px 14px;margin:4px 0;transition:all 0.3s ease;animation:slide-in 0.4s ease {delay} forwards;opacity:0;backdrop-filter:blur(4px);" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
 <div style="flex:1;min-width:0;">
-<div style="font-size:13px;font-weight:600;color:#E2E8F0;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{title}</div>
-<div style="font-size:11px;color:#6B7280;display:flex;gap:12px;">
+<div style="font-size:13px;font-weight:600;color:#E2E8F0;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{title}</div>
+<div style="font-size:11px;color:#6B7280;display:flex;gap:10px;">
 <span>📡 {src_name}</span>
 <span>🕐 {scraped}</span>
 </div>
@@ -354,16 +416,16 @@ def article_row(a, delay="0s"):
 
 def progress_bar(label, count, total, color):
     pct = (count / total * 100) if total > 0 else 0
-    return f"""<div style="margin:10px 0;animation:slide-in 0.4s ease forwards;">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-<span style="font-size:12px;color:#CBD5E0;font-weight:500;">{label}</span>
-<div style="display:flex;align-items:center;gap:8px;">
-<span style="font-size:13px;color:{color};font-weight:700;">{count}</span>
-<span style="font-size:10px;color:#4A5568;background:rgba(255,255,255,0.05);padding:2px 7px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);">{pct:.0f}%</span>
+    return f"""<div style="margin:5px 0;animation:slide-in 0.4s ease forwards;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+<span style="font-size:11px;color:#CBD5E0;font-weight:500;">{label}</span>
+<div style="display:flex;align-items:center;gap:6px;">
+<span style="font-size:12px;color:{color};font-weight:700;">{count}</span>
+<span style="font-size:9px;color:#4A5568;background:rgba(255,255,255,0.05);padding:1px 6px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);">{pct:.0f}%</span>
 </div>
 </div>
-<div style="background:rgba(255,255,255,0.05);border-radius:6px;height:7px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);">
-<div style="background:linear-gradient(90deg,{color},{color}66);width:{pct}%;height:7px;border-radius:6px;transition:width 1.5s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 0 10px {color}44;"></div>
+<div style="background:rgba(255,255,255,0.05);border-radius:4px;height:5px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);">
+<div style="background:linear-gradient(90deg,{color},{color}66);width:{pct}%;height:5px;border-radius:4px;transition:width 1.5s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 0 10px {color}44;"></div>
 </div>
 </div>"""
 
@@ -372,11 +434,11 @@ def source_card(source):
     color = "#00FF88" if is_active else "#FF4B4B"
     name = source.get('name', '')
     url = source.get('url', '')
-    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid {color}15;border-left:3px solid {color};border-radius:14px;padding:16px 20px;margin:8px 0;transition:all 0.3s ease;backdrop-filter:blur(4px);" onmouseover="this.style.borderColor='{color}40';this.style.transform='translateX(4px)'" onmouseout="this.style.borderColor='{color}15';this.style.transform='translateX(0)'">
+    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid {color}15;border-left:3px solid {color};border-radius:12px;padding:12px 16px;margin:5px 0;transition:all 0.3s ease;backdrop-filter:blur(4px);" onmouseover="this.style.borderColor='{color}40';this.style.transform='translateX(4px)'" onmouseout="this.style.borderColor='{color}15';this.style.transform='translateX(0)'">
 <div style="display:flex;justify-content:space-between;align-items:center;">
 <div>
-<div style="font-size:15px;font-weight:700;color:#FFFFFF;margin-bottom:4px;">🌐 {name}</div>
-<div style="font-size:12px;color:#6B7280;font-family:monospace;">{url}</div>
+<div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-bottom:3px;">🌐 {name}</div>
+<div style="font-size:11px;color:#6B7280;font-family:monospace;">{url}</div>
 </div>
 {status_badge('active' if is_active else 'inactive')}
 </div>
@@ -387,19 +449,19 @@ def channel_card(channel):
     color = "#00D4FF" if is_active else "#FF4B4B"
     cat = channel.get('categories')
     cat_name = cat.get('name', 'All Categories') if isinstance(cat, dict) else 'All Categories'
-    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid {color}15;border-left:3px solid {color};border-radius:14px;padding:18px 20px;margin:8px 0;transition:all 0.3s ease;backdrop-filter:blur(4px);" onmouseover="this.style.borderColor='{color}40';this.style.transform='translateX(4px)'" onmouseout="this.style.borderColor='{color}15';this.style.transform='translateX(0)'">
+    return f"""<div style="background:rgba(255,255,255,0.02);border:1px solid {color}15;border-left:3px solid {color};border-radius:12px;padding:12px 16px;margin:5px 0;transition:all 0.3s ease;backdrop-filter:blur(4px);" onmouseover="this.style.borderColor='{color}40';this.style.transform='translateX(4px)'" onmouseout="this.style.borderColor='{color}15';this.style.transform='translateX(0)'">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;">
 <div>
-<div style="font-size:15px;font-weight:700;color:#FFFFFF;margin-bottom:6px;">📡 {channel.get('name','')}</div>
-<div style="font-size:12px;color:#6B7280;font-family:monospace;margin-bottom:6px;">{channel.get('telegram_chat_id','')}</div>
-<div style="font-size:11px;background:rgba(255,184,0,0.08);color:#FFB800;padding:3px 10px;border-radius:20px;display:inline-block;border:1px solid rgba(255,184,0,0.15);">🏷️ {cat_name}</div>
+<div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-bottom:4px;">📡 {channel.get('name','')}</div>
+<div style="font-size:11px;color:#6B7280;font-family:monospace;margin-bottom:4px;">{channel.get('telegram_chat_id','')}</div>
+<div style="font-size:10px;background:rgba(255,184,0,0.08);color:#FFB800;padding:2px 8px;border-radius:16px;display:inline-block;border:1px solid rgba(255,184,0,0.15);">🏷️ {cat_name}</div>
 </div>
 {status_badge('active' if is_active else 'inactive')}
 </div>
 </div>"""
 
 def kw_chip(word, color):
-    return f'<span style="background:{color}12;color:{color};border:1px solid {color}25;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;margin:3px;display:inline-block;transition:all 0.2s ease;backdrop-filter:blur(4px);" onmouseover="this.style.background=\'{color}25\'" onmouseout="this.style.background=\'{color}12\'">{word}</span>'
+    return f'<span style="background:{color}12;color:{color};border:1px solid {color}25;padding:3px 10px;border-radius:16px;font-size:10px;font-weight:600;margin:2px;display:inline-block;transition:all 0.2s ease;backdrop-filter:blur(4px);" onmouseover="this.style.background=\'{color}25\'" onmouseout="this.style.background=\'{color}12\'">{word}</span>'
 
 def timeline_item(log, delay="0s"):
     status = log.get('status', '')
@@ -410,11 +472,11 @@ def timeline_item(log, delay="0s"):
     time_str = str(log.get('posted_at', ''))[:16]
     cat = log.get('categories', {})
     cat_name = cat.get('name', '') if isinstance(cat, dict) else ''
-    return f"""<div style="display:flex;gap:16px;padding:12px 0;border-left:2px solid {color}30;padding-left:20px;margin-left:8px;position:relative;animation:slide-in 0.4s ease {delay} forwards;opacity:0;">
-<div style="position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:{color};border:2px solid #070B14;box-shadow:0 0 10px {color}44;"></div>
+    return f"""<div style="display:flex;gap:12px;padding:8px 0;border-left:2px solid {color}30;padding-left:16px;margin-left:8px;position:relative;animation:slide-in 0.4s ease {delay} forwards;opacity:0;">
+<div style="position:absolute;left:-7px;top:12px;width:10px;height:10px;border-radius:50%;background:{color};border:2px solid #070B14;box-shadow:0 0 10px {color}44;"></div>
 <div style="flex:1;">
-<div style="font-size:12px;font-weight:600;color:#E2E8F0;margin-bottom:4px;">{icon} {title}</div>
-<div style="font-size:11px;color:#6B7280;display:flex;gap:12px;">
+<div style="font-size:12px;font-weight:600;color:#E2E8F0;margin-bottom:3px;">{icon} {title}</div>
+<div style="font-size:11px;color:#6B7280;display:flex;gap:10px;">
 <span>📡 {channel}</span>
 <span>🕐 {time_str}</span>
 </div>
@@ -429,30 +491,21 @@ def timeline_item(log, delay="0s"):
 with st.sidebar:
     st.markdown("""
     <div style="
-        background: linear-gradient(135deg, rgba(0,212,255,0.12) 0%, rgba(123,47,190,0.12) 100%);
-        border-bottom: 1px solid rgba(0,212,255,0.1);
-        padding: 28px 20px 24px;
+        padding: 16px 16px 8px;
         text-align: center;
-        margin: -1rem -1rem 0 -1rem;
-        position: relative;
-        overflow: hidden;
     ">
-        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00D4FF,#7B2FBE,transparent);"></div>
-        <div style="font-size:52px;margin-bottom:8px;filter:drop-shadow(0 0 25px rgba(0,212,255,0.5));animation:pulse-glow 3s ease-in-out infinite;">🚀</div>
-        <div style="font-size:22px;font-weight:900;background:linear-gradient(135deg,#00D4FF,#7B2FBE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px;">
+        <div style="font-size:32px;margin-bottom:2px;">🚀</div>
+        <div style="font-size:18px;font-weight:900;background:linear-gradient(135deg,#00D4FF,#7B2FBE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
             NewsBot Pro
-        </div>
-        <div style="font-size:10px;color:#4A5568;letter-spacing:3px;text-transform:uppercase;margin-top:4px;font-weight:600;">
-            v2.0 · Automation Dashboard
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
     st.markdown("""
-    <div style="font-size:9px;color:#4A5568;text-transform:uppercase;letter-spacing:2.5px;padding:0 8px;margin-bottom:6px;font-weight:700;">
-        <i class="fas fa-compass" style="margin-right:6px;"></i> Main Menu
+    <div style="font-size:8px;color:#4A5568;text-transform:uppercase;letter-spacing:2px;padding:0 8px;margin-bottom:4px;font-weight:700;">
+        <i class="fas fa-compass" style="margin-right:4px;"></i> Main Menu
     </div>
     """, unsafe_allow_html=True)
 
@@ -476,12 +529,12 @@ with st.sidebar:
 
     page = st.session_state.nav_page
 
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
     st.markdown("<hr>", unsafe_allow_html=True)
 
     st.markdown("""
-    <div style="font-size:9px;color:#4A5568;text-transform:uppercase;letter-spacing:2.5px;padding:0 8px;margin-bottom:10px;font-weight:700;">
-        <i class="fas fa-bolt" style="margin-right:6px;"></i> Actions
+    <div style="font-size:8px;color:#4A5568;text-transform:uppercase;letter-spacing:2px;padding:0 8px;margin-bottom:8px;font-weight:700;">
+        <i class="fas fa-bolt" style="margin-right:4px;"></i> Actions
     </div>
     """, unsafe_allow_html=True)
 
@@ -494,7 +547,7 @@ with st.sidebar:
             except Exception as e:
                 st.toast(f"❌ Error: {e}", icon="❌")
 
-    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
 
     col_a, col_b = st.columns(2)
     with col_a:
@@ -516,31 +569,31 @@ with st.sidebar:
     <div style="
         background: rgba(255,255,255,0.02);
         border: 1px solid rgba(255,255,255,0.05);
-        border-radius: 14px;
-        padding: 16px;
+        border-radius: 12px;
+        padding: 12px;
         text-align: center;
         margin: 0 4px;
         backdrop-filter: blur(10px);
     ">
-        <div style="font-size:9px;color:#4A5568;text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:8px;">
+        <div style="font-size:8px;color:#4A5568;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px;">
             <i class="far fa-clock" style="margin-right:4px;"></i> Last Refresh
         </div>
-        <div style="font-size:26px;font-weight:800;color:#00D4FF;letter-spacing:2px;font-variant-numeric:tabular-nums;">{now.strftime('%H:%M:%S')}</div>
-        <div style="font-size:11px;color:#4A5568;margin-top:4px;">{now.strftime('%d %B %Y')}</div>
+        <div style="font-size:22px;font-weight:800;color:#00D4FF;letter-spacing:1.5px;font-variant-numeric:tabular-nums;">{now.strftime('%H:%M:%S')}</div>
+        <div style="font-size:10px;color:#4A5568;margin-top:2px;">{now.strftime('%d %B %Y')}</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
 
     st.markdown(f"""
     <div style="padding: 0 4px;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <div style="width:8px;height:8px;background:#00FF88;border-radius:50%;box-shadow:0 0 8px #00FF88;flex-shrink:0;animation:pulse-glow 2s ease-in-out infinite;"></div>
-            <div style="font-size:12px;color:#8892A4;"><i class="fas fa-database" style="margin-right:4px;color:#4A5568;"></i> Database Connected</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <div style="width:6px;height:6px;background:#00FF88;border-radius:50%;box-shadow:0 0 6px #00FF88;flex-shrink:0;animation:pulse-glow 2s ease-in-out infinite;"></div>
+            <div style="font-size:11px;color:#8892A4;"><i class="fas fa-database" style="margin-right:3px;color:#4A5568;"></i> Database Connected</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-            <div style="width:8px;height:8px;background:#00FF88;border-radius:50%;box-shadow:0 0 8px #00FF88;flex-shrink:0;animation:pulse-glow 2s ease-in-out infinite 0.5s;"></div>
-            <div style="font-size:12px;color:#8892A4;"><i class="fas fa-clock" style="margin-right:4px;color:#4A5568;"></i> Scheduler Running</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:6px;height:6px;background:#00FF88;border-radius:50%;box-shadow:0 0 6px #00FF88;flex-shrink:0;animation:pulse-glow 2s ease-in-out infinite 0.5s;"></div>
+            <div style="font-size:11px;color:#8892A4;"><i class="fas fa-clock" style="margin-right:3px;color:#4A5568;"></i> Scheduler Running</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -568,7 +621,7 @@ if "Overview" in page:
     with c4:
         st.markdown(glow_card("🌐", "Active Sources", stats.get("active_sources", 0), "#FFB800", subtitle="Scraping now", delay="0.4s"), unsafe_allow_html=True)
 
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
 
     col1, col2 = st.columns([3, 2])
 
@@ -678,20 +731,18 @@ if "Overview" in page:
 elif "Articles" in page:
     st.markdown(page_hero("📰", "Articles", "All scraped and processed news articles", "#00D4FF", "#0096B7"), unsafe_allow_html=True)
 
-    col1, col2, col3, col4, col5 = st.columns([2, 2, 1, 1, 1])
+    col1, col2, col3, col4 = st.columns([2, 2, 1, 1])
     with col1:
-        status_filter = st.selectbox("Filter by Status", ["All", "raw", "classified", "posted", "failed"])
+        status_filter = st.selectbox("Filter", ["All", "raw", "classified", "posted", "failed"])
     with col2:
         source_names = ["All"] + [s["name"] for s in get_all_sources()]
-        source_filter = st.selectbox("Filter by Source", source_names)
+        source_filter = st.selectbox("Source", source_names)
     with col3:
         limit = st.selectbox("Limit", [50, 100, 200, 500])
     with col4:
-        st.markdown("<br>", unsafe_allow_html=True)
+        st.markdown("<div style='height:24px'></div>", unsafe_allow_html=True)
         if st.button("🔄", use_container_width=True):
             st.rerun()
-    with col5:
-        st.markdown("<br>", unsafe_allow_html=True)
 
     try:
         articles = get_all_articles(limit)
@@ -830,7 +881,7 @@ elif "History" in page:
             with c3: st.markdown(glow_card("❌","Failed",failed_cnt,"#FF4B4B",delay="0.15s"), unsafe_allow_html=True)
             with c4: st.markdown(glow_card("📈","Success Rate",rate,"#FFB800",delay="0.2s"), unsafe_allow_html=True)
 
-            st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
             tab1, tab2 = st.tabs(["📋 Table View", "⏱ Timeline"])
             with tab1:
@@ -862,7 +913,7 @@ elif "History" in page:
                 """, unsafe_allow_html=True)
                 st.download_button("📥 Download CSV", data=csv, file_name=f"post_history_{datetime.now().strftime('%Y%m%d_%H%M')}.csv", mime="text/csv", use_container_width=True)
             with tab2:
-                st.markdown('<div style="margin:10px 0 20px 0;padding:8px 12px;background:rgba(255,255,255,0.02);border-radius:12px;border:1px solid rgba(255,255,255,0.05);">', unsafe_allow_html=True)
+                st.markdown('<div style="margin:6px 0 12px 0;padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:10px;border:1px solid rgba(255,255,255,0.05);">', unsafe_allow_html=True)
                 recent = df.sort_values('posted_at', ascending=False).head(20).to_dict('records') if 'posted_at' in df.columns else logs[:20]
                 if recent:
                     for i, log in enumerate(recent):
@@ -904,7 +955,7 @@ elif "Sources" in page:
                 with col1:
                     st.markdown(source_card(source), unsafe_allow_html=True)
                 with col2:
-                    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
+                    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
                     btn = "⏸ Pause" if is_active else "▶ Start"
                     pop_key = f"pop_src_{source['id']}"
                     with st.popover(btn, use_container_width=True):
@@ -957,10 +1008,10 @@ elif "Categories" in page:
                     kw_list = [(None, k) for k in keywords if k]
 
                 with cols[i % 2]:
-                    st.markdown(f"""<div style="background:linear-gradient(135deg,{color1}0D 0%,{color2}06 100%);border:1px solid {color1}20;border-top:3px solid {color1};border-radius:20px;padding:22px;margin:8px 0;backdrop-filter:blur(10px);">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                            <div style="font-size:16px;font-weight:800;color:#FFFFFF;">{cat_name}</div>
-                            <div style="background:{color1}15;color:{color1};border:1px solid {color1}25;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:0.5px;">{len(kw_list)} KEYWORDS</div>
+                    st.markdown(f"""<div style="background:linear-gradient(135deg,{color1}0D 0%,{color2}06 100%);border:1px solid {color1}20;border-top:3px solid {color1};border-radius:16px;padding:16px;margin:5px 0;backdrop-filter:blur(10px);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <div style="font-size:15px;font-weight:800;color:#FFFFFF;">{cat_name}</div>
+                            <div style="background:{color1}15;color:{color1};border:1px solid {color1}25;padding:3px 10px;border-radius:16px;font-size:9px;font-weight:800;letter-spacing:0.5px;">{len(kw_list)} KW</div>
                         </div>
                     </div>""", unsafe_allow_html=True)
 
@@ -975,8 +1026,8 @@ elif "Categories" in page:
                                     st.rerun()
                     else:
                         st.markdown(f'<span style="color:#4A5568;font-size:13px;font-style:italic;">No keywords assigned</span>', unsafe_allow_html=True)
+                    st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
 
-                    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
                     ac1, ac2 = st.columns([3, 1])
                     with ac1:
                         new_kw = st.text_input("", placeholder="Add keyword...", key=f"new_kw_{cat_id}", label_visibility="collapsed")
@@ -1021,7 +1072,7 @@ elif "Channels" in page:
                 with col1:
                     st.markdown(channel_card(channel), unsafe_allow_html=True)
                 with col2:
-                    st.markdown("<div style='height:22px'></div>", unsafe_allow_html=True)
+                    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
                     btn = "⏸ Pause" if is_active else "▶ Start"
                     with st.popover(btn, use_container_width=True):
                         st.markdown(f"{'Pause' if is_active else 'Start'} **{channel.get('name', '')}**?")
